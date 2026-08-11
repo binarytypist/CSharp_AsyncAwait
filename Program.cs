@@ -1,4 +1,5 @@
 ﻿using CustomerSyncProcessor.Runner;
+using OrderProcessingSystem.Runner;
 internal class Program
 {
     private static async Task Main(string[] args)
@@ -106,8 +107,6 @@ internal class Program
         // backend applications.
         await OrderRunner.RunAsync();
 
-
-
         // 6. URL Health Checker
         //
         // Checks multiple URLs concurrently.
@@ -130,6 +129,9 @@ internal class Program
         );
 
         await CustomerSyncRunner.RunAsync();
+
+
+        await OrderProcessingRunner.RunAsync();
 
         Console.WriteLine();
         Console.WriteLine(
